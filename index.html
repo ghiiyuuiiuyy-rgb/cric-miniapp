@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cric GOAT Mini App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b1220; color: #f8fafc; margin: 0; padding: 18px; }
+    .card { background: #131c31; border: 1px solid #263554; border-radius: 14px; padding: 16px; max-width: 460px; margin: auto; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p { color: #94a3b8; font-size: 13px; margin: 0 0 14px; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #334155; font-size: 14px; }
+    input, select { background: #0b1220; color: #fff; box-sizing: border-box; }
+    button { background: #22c55e; color: #052e16; font-weight: 700; border: none; cursor: pointer; }
+    .out { margin-top: 14px; padding: 12px; border-radius: 10px; background: #0b1220; border: 1px dashed #475569; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🏏 Cric GOAT Aura & DRS</h1>
+    <p>Phone-built Telegram Mini App preview</p>
+    <input id="player" placeholder="Player name (e.g. Virat)" />
+    <select id="event">
+      <option value="6">+500 Aura — Monster Six</option>
+      <option value="duck">-1000 Aura — Golden Duck</option>
+      <option value="drs">DRS Review — UltraEdge Drama</option>
+    </select>
+    <button onclick="genCard()">Generate Card</button>
+    <div class="out" id="out">Ready.</div>
+  </div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    function genCard() {
+      const name = (document.getElementById("player").value || "Player").trim();
+      const ev = document.getElementById("event").value;
+      const text = ev === "6"
+        ? `💥 ${name}: +500 Aura (Out of the park!)`
+        : ev === "duck"
+        ? `🦆 ${name}: -1000 Aura (Silent walk back)`
+        : `📺 Third Umpire: ${name} — Umpire's Call!`;
+      document.getElementById("out").textContent = text;
+      if (tg && tg.sendData) tg.sendData(text);
+    }
+  </script>
+</body>
+</html>
